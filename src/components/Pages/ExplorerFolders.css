@@ -1,0 +1,25 @@
+.fileexplorer {
+  width: fit-content;
+  border-radius: 5%;
+  background-color: gray;
+}
+
+.path {
+  padding: 0.5rem;
+  background-color: lightblue;
+}
+
+.pastas {
+  display: flex;
+}
+
+.pasta {
+  margin: 1rem;
+  text-align: center;
+}
+
+.icon {
+  width: 5rem;
+  height: 5rem;
+  background-color: orange;
+}
