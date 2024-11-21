@@ -1,5 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
 * {
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-family: "Space Mono", monospace;;
   margin: 0;
   padding: 0;
   width: auto;
@@ -7,6 +9,30 @@
 }
 
 body {
-  background-color: black;
+  background-color: darkcyan;
   color: white;
+}
+
+.space-mono-regular {
+  font-weight: 400;
+  font-style: normal;
+}
+
+.space-mono-bold {
+  font-weight: 700;
+  font-style: normal;
+}
+
+.space-mono-regular-italic {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.space-mono-bold-italic {
+  font-weight: 700;
+  font-style: italic;
+}
+
+h1 {
+  margin: 1rem;
 }

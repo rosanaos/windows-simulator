@@ -9,8 +9,8 @@ export default function ExplorerFolders({ folders }) {
     <div className="fileexplorer">
         {currentFolder.length !== 0 ? (
           <div>
-            <h2>{`Home/${currentFolderName}`}</h2>
-            <div>
+            <h2>{`C:/${currentFolderName}`}</h2>
+            <div className="pastas">
                 {currentFolder.map((subfolder) => (
                   <div
                     key={subfolder.id}
