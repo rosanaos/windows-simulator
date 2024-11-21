@@ -1,20 +1,9 @@
-import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ExplorerFolders from "./components/Pages/ExplorerFolders";
+import ExplorerFolders from "./components/ExplorerFolders";
+import FetchingDataHandler from "./hooks/FetchingData";
 
 function App() {
-  const [files, setFiles] = useState([]);
-  const [loading, setLoading] = useState(false)
-  console.log(files)
-
-  useEffect(() => {
-    fetch("/data.json")
-      .then((res) => res.json())
-      .then((data) => {
-        setFiles(data[0]["folders"])
-        setLoading(false);
-      })
-  }, []);
+  const {files, loading} = FetchingDataHandler()
 
   return (
     <div>

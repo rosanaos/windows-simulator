@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { FolderNavegatonSystem } from "../System/FolderNavegationSystem";
-import './ExplorerFolders.css';
+import { FolderNavegatonSystem } from "../hooks/FolderNavegationSystem";
+import './../styles/ExplorerFolders.css';
 
 export default function ExplorerFolders({ folders }) {
   const { currentFolderName, currentFolder, handleFolderNavegationClick } = FolderNavegatonSystem(folders);
