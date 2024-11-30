@@ -16,7 +16,7 @@ export default function ExplorerFolders({ folders }) {
                   <div
                     key={subfolder.id}
                     className="pasta"
-                    onClick={handleFolderNavegationClick(subfolder.name)}
+                    onClick={() => handleFolderNavegationClick(subfolder.name)}
                   >
                     <div className="icon"></div>
                     <div>{subfolder.name}</div>
