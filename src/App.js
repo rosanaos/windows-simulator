@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ExplorerFolders from "./components/ExplorerFolders";
+import ExplorerFolders from "./components/fileexplorer/ExplorerFolders";
 import FetchingDataHandler from "./hooks/FetchingData";
 
 function App() {

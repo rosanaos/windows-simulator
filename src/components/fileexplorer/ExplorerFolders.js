@@ -1,7 +1,7 @@
-import { FolderNavegatonSystem } from "../hooks/FolderNavegationSystem";
+import { FolderNavegatonSystem } from "../../hooks/FolderNavegationSystem";
 import Nofile from "./NoFile";
 import NavegationBar from "./NavegationBar";
-import './../styles/ExplorerFolders.css';
+import './../../styles/ExplorerFolders.css';
 
 export default function ExplorerFolders({ folders }) {
   const { currentFolderName, currentFolder, handleFolderNavegationClick } = FolderNavegatonSystem(folders);
