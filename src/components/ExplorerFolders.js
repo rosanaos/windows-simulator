@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
 import { FolderNavegatonSystem } from "../hooks/FolderNavegationSystem";
+import Nofile from "./NoFile";
+import NavegationBar from "./NavegationBar";
 import './../styles/ExplorerFolders.css';
 
 export default function ExplorerFolders({ folders }) {
@@ -9,7 +10,7 @@ export default function ExplorerFolders({ folders }) {
     <div className="fileexplorer">
         {currentFolder.length !== 0 ? (
           <div>
-            <h2>{`C:/${currentFolderName}`}</h2>
+            <NavegationBar  currentFolderName={currentFolderName} />
             <div className="pastas">
                 {currentFolder.map((subfolder) => (
                   <div
@@ -24,9 +25,10 @@ export default function ExplorerFolders({ folders }) {
             </div>
           </div>
         ) : (
-          <Link to="/">
-            There are no folders or files here. Try creating a folder.
-          </Link>
+          <>
+            <NavegationBar  currentFolderName={currentFolderName} />
+            <Nofile />
+          </>
         )}
     </div>
   );
