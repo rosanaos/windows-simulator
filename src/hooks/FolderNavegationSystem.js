@@ -7,9 +7,9 @@ export function FolderNavegatonSystem(folders) {
   // Função para navegar para subpastas
   const handleFolderNavegationClick = (subfolderName) => {
     if (currentFolderName) {
-      navigate(`/${currentFolderName}/${subfolderName}`);
+      navigate(`/fileexplorer/${currentFolderName}/${subfolderName}`);
     } else {
-      navigate(`/${subfolderName}`);
+      navigate(`/fileexplorer/${subfolderName}`);
     }
   };
 
