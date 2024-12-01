@@ -11,7 +11,6 @@ function App() {
       {loading ? (<h1>Loading...</h1>) : (
       <BrowserRouter>
         <div>
-          <h1>File Explorer</h1>
           <Routes>
             <Route path="/*" element={<ExplorerFolders folders={files} />} />
           </Routes>
