@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ExplorerFolders from "./components/fileexplorer/ExplorerFolders";
 import FetchingDataHandler from "./hooks/FetchingData";
+import WindowsBar from "./components/windowsBar";
 
 function App() {
   const {files, loading} = FetchingDataHandler()
@@ -15,6 +16,7 @@ function App() {
             <Route path="/*" element={<ExplorerFolders folders={files} />} />
           </Routes>
         </div>
+        <WindowsBar />
       </BrowserRouter>
       )}
   </div>
