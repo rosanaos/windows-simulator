@@ -5,7 +5,7 @@ import './../../styles/ExplorerFolders.css';
 
 export default function ExplorerFolders({ folders }) {
   const { currentFolderName, currentFolder, handleFolderNavegationClick } = FolderNavegatonSystem(folders);
-
+  
   return (
     <div className="fileexplorer">
         {currentFolder.length !== 0 ? (
@@ -14,9 +14,9 @@ export default function ExplorerFolders({ folders }) {
             <div className="pastas">
                 {currentFolder.map((subfolder) => (
                   <div
-                    key={subfolder.id}
-                    className="pasta"
-                    onClick={() => handleFolderNavegationClick(subfolder.name)}
+                  key={subfolder.name}
+                  className="pasta"
+                  onClick={() => handleFolderNavegationClick(subfolder.name)}
                   >
                     <div className="icon"></div>
                     <div>{subfolder.name}</div>

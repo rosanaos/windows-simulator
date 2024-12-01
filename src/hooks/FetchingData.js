@@ -8,7 +8,7 @@ export default function FetchingDataHandler() {
     fetch("/data.json")
       .then((res) => res.json())
       .then((data) => {
-        setFiles(data[0]["folders"])
+        setFiles(data)
         setLoading(false);
       })
   }, []);
