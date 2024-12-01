@@ -2,37 +2,30 @@
   {
     "folders": [
       {
-        "id": 1,
         "name": "Alice",
         "subfolder": [
           {
-            "id": 3,
             "name": "Filho de Alice",
             "subfolder": [
             {
-              "id": 9,
               "name": "Neto de Alice"
             }
           ]
           },
           {
-            "id": 4,
             "name": "Primo de Alice"
           }
         ]
       },
       {
-        "id": 2,
         "name": "Mario",
         "subfolder": [
           {
-            "id": 5,
             "name": "Irmao de Mario"
           }
         ]
       },
       {
-        "id": 6,
         "name": "Carlota",
         "subfolder": []
       }
