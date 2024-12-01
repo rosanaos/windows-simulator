@@ -1,34 +1,30 @@
 [
   {
-    "folders": [
+    "name": "Alice",
+    "subfolder": [
       {
-        "name": "Alice",
+        "name": "Filho de Alice",
         "subfolder": [
-          {
-            "name": "Filho de Alice",
-            "subfolder": [
-            {
-              "name": "Neto de Alice"
-            }
-          ]
-          },
-          {
-            "name": "Primo de Alice"
-          }
-        ]
+        {
+          "name": "Neto de Alice"
+        }
+      ]
       },
       {
-        "name": "Mario",
-        "subfolder": [
-          {
-            "name": "Irmao de Mario"
-          }
-        ]
-      },
-      {
-        "name": "Carlota",
-        "subfolder": []
+        "name": "Primo de Alice"
       }
     ]
+  },
+  {
+    "name": "Mario",
+    "subfolder": [
+      {
+        "name": "Irmao de Mario"
+      }
+    ]
+  },
+  {
+    "name": "Carlota",
+    "subfolder": []
   }
 ]
