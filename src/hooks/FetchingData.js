@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import _ from "lodash"
 
 export default function FetchingDataHandler() {
   const [files, setFiles] = useState([]);
@@ -8,13 +9,13 @@ export default function FetchingDataHandler() {
     fetch("/data.json")
       .then((res) => res.json())
       .then((data) => {
-        setFiles(data)
+        if(!_.isEqual(data, files)) setFiles(data)
         setLoading(false);
       })
-  }, []);
+  }, [files]);
 
-    return {
-        files,
-        loading,
-    }
+  return {
+      files,
+      loading,
+  }
 }
