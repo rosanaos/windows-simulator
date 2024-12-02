@@ -5,10 +5,10 @@
       {
         "name": "Filho de Alice",
         "subfolder": [
-        {
-          "name": "Neto de Alice"
-        }
-      ]
+          {
+            "name": "Neto de Alice"
+          }
+        ]
       },
       {
         "name": "Primo de Alice"
@@ -24,7 +24,6 @@
     ]
   },
   {
-    "name": "Carlota",
-    "subfolder": []
+    "name": "Carlota"
   }
 ]
