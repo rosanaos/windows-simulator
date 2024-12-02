@@ -6,7 +6,7 @@ export default function FetchingDataHandler() {
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    fetch("/data.json")
+    fetch("/backend-data")
       .then((res) => res.json())
       .then((data) => {
         if(!_.isEqual(data, files)) setFiles(data)
