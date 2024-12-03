@@ -1,10 +1,10 @@
-export async function addItem(currentFolderName) {
-  const newItem = { name: prompt(), subfolder: [] };
+export async function addObject(currentFolderName) {
+  const newObject = { name: prompt(), subfolder: [] };
   const requestBody = {
     userPath: currentFolderName,
-    newObject: newItem,
+    newObject: newObject,
   };
-  if (newItem["name"]) {
+  if (newObject["name"]) {
     try {
       const response = await fetch("/backend-data", {
         method: "POST",
@@ -23,10 +23,17 @@ export async function addItem(currentFolderName) {
   }
   return;
 }
-export const removeLastItem = async () => {
+export const removeObject = async (currentFolderName, objectSelect) => {
+  const removeObject = {
+    userPath: currentFolderName,
+    deleteObject: "Carlota",
+  };
+
   try {
     const response = await fetch("/backend-data", {
       method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(removeObject),
     });
 
     if (response.ok) {
