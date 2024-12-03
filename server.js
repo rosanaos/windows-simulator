@@ -25,6 +25,7 @@ app.get("/backend-data", async (req, res) => {
 function addObjectToPath(data, pathArray, newObject) {
   if (pathArray.length === 0) {
     data.push(newObject);
+    return;
   } else {
     const currentName = pathArray[0];
     const remainingPath = pathArray.slice(1);
@@ -52,27 +53,59 @@ app.post("/backend-data", async (req, res) => {
     const jsonData = JSON.parse(data);
     const pathArray = userPath ? userPath.split("/") : [];
 
-    // Add the new object
     addObjectToPath(jsonData, pathArray, newObject);
 
-    // Save updated JSON back to the file
     await fs.writeFile(jsonFilePath, JSON.stringify(jsonData, null, 2), "utf8");
-
-    // Envie a resposta e termine a execução
     return res.status(200).json({ message: "Object added successfully" });
   } catch (error) {
     console.error("Error:", error);
-    // Em caso de erro, envie a resposta de erro e termine a execução
     return res.status(500).json({ error: error.message });
   }
 });
+// Delete
+function deleteObjectInPath(data, pathArray, deleteObject) {
+  if (pathArray.length === 0) {
+    for (let i = 0; i < data.length; i++) {
+      if (data[i].name == deleteObject) {
+        data.splice(i, 1);
+        return;
+      }
+    }
+    return;
+  } else {
+    const currentName = pathArray[0];
+    const remainingPath = pathArray.slice(1);
 
-// DELETE endpoint to remove the last item from the JSON
+    for (const item of data) {
+      if (item.name === currentName) {
+        if (remainingPath.length === 0) {
+          if (item.subfolder) {
+            item.subfolder = item.subfolder.filter(
+              (subitem) => subitem.name !== deleteObject
+            );
+          }
+          return;
+        } else {
+          if (item.subfolder) {
+            deleteObjectInPath(item.subfolder, remainingPath, deleteObject);
+          }
+          return;
+        }
+      }
+    }
+    throw new Error(`Path not found: ${currentName}`);
+  }
+}
+
 app.delete("/backend-data", async (req, res) => {
+  const { userPath, deleteObject } = req.body;
+
   try {
     const data = await fs.readFile(jsonFilePath, "utf8");
     const jsonData = JSON.parse(data);
-    jsonData.pop(); // Remove the last item
+    const pathArray = userPath ? userPath.split("/") : [];
+
+    deleteObjectInPath(jsonData, pathArray, deleteObject);
 
     await fs.writeFile(jsonFilePath, JSON.stringify(jsonData, null, 2), "utf8");
 
