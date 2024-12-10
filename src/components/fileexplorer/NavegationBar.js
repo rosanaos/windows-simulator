@@ -1,5 +1,9 @@
+import "./../../styles/NavegationBar.css";
 import { Link } from "react-router-dom";
 import { addObject, removeObject } from "../../hooks/ManipulateData";
+import { ReactComponent as Arrow } from "./../../images/arrow.svg";
+import { ReactComponent as New } from "./../../images/new.svg";
+import { ReactComponent as Remove } from "./../../images/remove.svg";
 
 export default function NavegationBar({ currentFolderName, objSelect }) {
   const previusFolder =
@@ -13,18 +17,30 @@ export default function NavegationBar({ currentFolderName, objSelect }) {
       : "";
 
   return (
-    <h2 style={{ display: "flex", gap: "1rem" }}>
-      <Link to="/fileexplorer">Home</Link>
-      <Link to={`/fileexplorer/${previusFolder}`}>Previus</Link>
-      <div style={{ marginLeft: "1.5rem" }}>{`C:/${currentFolderName}`}</div>
-      <button onClick={() => addObject(currentFolderName)}>Add</button>
-      <button
-        onClick={() =>
-          objSelect ? removeObject(currentFolderName, objSelect) : ""
-        }
-      >
-        Remove
-      </button>
-    </h2>
+    <div className="navegation">
+      <div>
+        <Link to="/fileexplorer" className="icons">
+          <Arrow className="arrow-up" />
+        </Link>
+        <Link to={`/fileexplorer/${previusFolder}`} className="icons">
+          <Arrow className="arrow-left" />
+        </Link>
+        <div className="path">{`C:/${currentFolderName}`}</div>
+      </div>
+      <div>
+        <div onClick={() => addObject(currentFolderName)}>
+          <New className="smaller-icon" />
+          New
+        </div>
+        <div
+          onClick={() =>
+            objSelect ? removeObject(currentFolderName, objSelect) : ""
+          }
+        >
+          <Remove className="smaller-icon" />
+          Remove
+        </div>
+      </div>
+    </div>
   );
 }
