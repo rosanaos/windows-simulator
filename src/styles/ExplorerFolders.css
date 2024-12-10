@@ -7,9 +7,10 @@
   min-height: 40%;
   border: 1px solid white;
   border-radius: 0.5rem;
-  background-color: gray;
+  background-color: rgb(232, 232, 232);
   overflow: hidden;
   box-shadow: 0 0 2rem gray;
+  color: black;
 }
 .pastas {
   width: fit-content;
@@ -17,11 +18,18 @@
   flex-direction: row;
 }
 .pasta {
-  padding: 1rem;
-  width: fit-content;
+  margin: 0.2rem;
+  padding: 0 5% 0.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  text-align: center;
+  gap: 0.1rem;
+  user-select: none;
+  cursor: pointer;
+}
+.selected {
+  background: lightblue;
+  outline: 0.1rem solid cornflowerblue;
 }
 .pasta > div:not(.icon) {
   width: 5rem;
@@ -29,5 +37,4 @@
 .icon {
   width: 5rem;
   height: 5rem;
-  background-color: orange;
 }

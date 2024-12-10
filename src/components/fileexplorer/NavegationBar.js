@@ -28,7 +28,10 @@ export default function NavegationBar({ currentFolderName, objSelect }) {
         <div className="path">{`C:/${currentFolderName}`}</div>
       </div>
       <div>
-        <div onClick={() => addObject(currentFolderName)}>
+        <div
+          onClick={() => addObject(currentFolderName)}
+          className="icon-click"
+        >
           <New className="smaller-icon" />
           New
         </div>
@@ -36,6 +39,7 @@ export default function NavegationBar({ currentFolderName, objSelect }) {
           onClick={() =>
             objSelect ? removeObject(currentFolderName, objSelect) : ""
           }
+          className="icon-click"
         >
           <Remove className="smaller-icon" />
           Remove

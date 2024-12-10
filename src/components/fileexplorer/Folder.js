@@ -1,4 +1,6 @@
 import "./../../styles/ExplorerFolders.css";
+import { ReactComponent as FolderSub } from "./../../images/folder-sub.svg";
+import { ReactComponent as FolderNoSub } from "./../../images/folder-nosub.svg";
 
 export default function Folder({
   subfolder,
@@ -8,15 +10,14 @@ export default function Folder({
 }) {
   return (
     <div
-      className="pasta"
-      style={subfolder.name === objSelect ? { background: "lightblue" } : {}}
+      className={subfolder.name === objSelect ? "pasta selected" : "pasta"}
       onClick={
         subfolder.name === objSelect
           ? () => handleFolderNavegationClick(subfolder.name)
           : () => hadleSelectChanges(subfolder.name)
       }
     >
-      <div className="icon"></div>
+      <div>{subfolder.subfolder.length ? <FolderSub /> : <FolderNoSub />}</div>
       <div>{subfolder.name}</div>
     </div>
   );
