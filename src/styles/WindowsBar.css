@@ -1,22 +1,35 @@
 .windowsbar {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: rgba(0, 0, 60, 0.5);
-    backdrop-filter: blur(7px);
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(0, 0, 60, 0.5);
+  backdrop-filter: blur(7px);
 }
 .windowsbar a {
-    color: white;
+  color: white;
+}
+.widgets {
+  display: flex;
+  gap: 0.5rem;
+}
+.widgets > a {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.widgets .icon {
+  width: 40px;
+  height: 40px;
 }
 .weather {
-    display: flex;
-    align-items: center;
-    gap: .5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .weather img {
-    width: 50px;
-    height: 50px;
+  width: 50px;
+  height: 50px;
 }
