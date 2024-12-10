@@ -1,15 +1,17 @@
-import Selection from "./../../hooks/Selection";
 import "./../../styles/ExplorerFolders.css";
 
-export default function Folder({ subfolder, handleFolderNavegationClick }) {
-  const { select, hadleSelectChanges } = Selection();
-
+export default function Folder({
+  subfolder,
+  handleFolderNavegationClick,
+  hadleSelectChanges,
+  objSelect,
+}) {
   return (
     <div
       className="pasta"
-      style={subfolder.name === select ? { background: "blue" } : {}}
+      style={subfolder.name === objSelect ? { background: "lightblue" } : {}}
       onClick={
-        select === subfolder.name
+        subfolder.name === objSelect
           ? () => handleFolderNavegationClick(subfolder.name)
           : () => hadleSelectChanges(subfolder.name)
       }
