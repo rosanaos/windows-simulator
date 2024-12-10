@@ -6,15 +6,10 @@
   background-color: lightgray;
   color: black;
 }
-.navegation > div {
+.nav-utilities {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-}
-.navegation > div > div {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
 }
 .navegation a {
   width: 30px;
@@ -35,6 +30,16 @@
   background: white;
   border-radius: 0.2rem;
 }
+.utilities {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.utilities > div {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
 .smaller-icon {
   width: 25px;
   height: 25px;
@@ -42,4 +47,27 @@
 .icon-click {
   user-select: none;
   cursor: pointer;
+}
+
+/* AppNavegation*/
+.appNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.windowapp {
+  font-size: 14px;
+}
+.appnav-close {
+  text-align: center;
+  user-select: none;
+  cursor: pointer;
+}
+.icon-close {
+  line-height: 16px;
+  width: 20px;
+  height: 20px;
+}
+.appnav-close:hover {
+  background-color: red;
 }

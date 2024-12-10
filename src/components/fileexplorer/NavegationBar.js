@@ -18,7 +18,7 @@ export default function NavegationBar({ currentFolderName, objSelect }) {
 
   return (
     <div className="navegation">
-      <div>
+      <div className="nav-utilities">
         <Link to="/fileexplorer" className="icons">
           <Arrow className="arrow-up" />
         </Link>
@@ -27,7 +27,7 @@ export default function NavegationBar({ currentFolderName, objSelect }) {
         </Link>
         <div className="path">{`C:/${currentFolderName}`}</div>
       </div>
-      <div>
+      <div className="utilities">
         <div
           onClick={() => addObject(currentFolderName)}
           className="icon-click"

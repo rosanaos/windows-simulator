@@ -4,6 +4,7 @@ import { FolderNavegatonSystem } from "../../hooks/FolderNavegationSystem";
 import Nofile from "./NoFile";
 import NavegationBar from "./NavegationBar";
 import Folder from "./Folder";
+import AppNav from "../AppNav";
 
 export default function ExplorerFolders({ folders }) {
   const { currentFolderName, currentFolder, handleFolderNavegationClick } =
@@ -18,6 +19,7 @@ export default function ExplorerFolders({ folders }) {
     <div className="fileexplorer">
       {currentFolder.length !== 0 ? (
         <>
+          <AppNav appName="File Explorer" />
           <NavegationBar
             currentFolderName={currentFolderName}
             objSelect={objSelect}
