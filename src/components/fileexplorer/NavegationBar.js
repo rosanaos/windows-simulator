@@ -1,7 +1,11 @@
+import "./../../styles/NavegationBar.css";
 import { Link } from "react-router-dom";
 import { addObject, removeObject } from "../../hooks/ManipulateData";
+import { ReactComponent as Arrow } from "./../../images/arrow.svg";
+import { ReactComponent as New } from "./../../images/new.svg";
+import { ReactComponent as Remove } from "./../../images/remove.svg";
 
-export default function NavegationBar({ currentFolderName }) {
+export default function NavegationBar({ currentFolderName, objSelect }) {
   const previusFolder =
     currentFolderName.split("/").slice(0, -1) != ""
       ? currentFolderName
@@ -11,16 +15,36 @@ export default function NavegationBar({ currentFolderName }) {
             return acc + "/" + cur;
           })
       : "";
-  const nome = "Carlota";
+
   return (
-    <h2 style={{ display: "flex", gap: "1rem" }}>
-      <Link to="/fileexplorer">Home</Link>
-      <Link to={`/fileexplorer/${previusFolder}`}>Previus</Link>
-      <div style={{ marginLeft: "1.5rem" }}>{`C:/${currentFolderName}`}</div>
-      <button onClick={() => addObject(currentFolderName)}>Add</button>
-      <button onClick={() => removeObject(currentFolderName, nome)}>
-        Remove
-      </button>
-    </h2>
+    <div className="navegation">
+      <div className="nav-utilities">
+        <Link to="/fileexplorer" className="icons">
+          <Arrow className="arrow-up" />
+        </Link>
+        <Link to={`/fileexplorer/${previusFolder}`} className="icons">
+          <Arrow className="arrow-left" />
+        </Link>
+        <div className="path">{`C:/${currentFolderName}`}</div>
+      </div>
+      <div className="utilities">
+        <div
+          onClick={() => addObject(currentFolderName)}
+          className="icon-click"
+        >
+          <New className="smaller-icon" />
+          New
+        </div>
+        <div
+          onClick={() =>
+            objSelect ? removeObject(currentFolderName, objSelect) : ""
+          }
+          className="icon-click"
+        >
+          <Remove className="smaller-icon" />
+          Remove
+        </div>
+      </div>
+    </div>
   );
 }

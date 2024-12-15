@@ -4,6 +4,7 @@ export async function addObject(currentFolderName) {
     userPath: currentFolderName,
     newObject: newObject,
   };
+
   if (newObject["name"]) {
     try {
       const response = await fetch("/backend-data", {
@@ -23,10 +24,10 @@ export async function addObject(currentFolderName) {
   }
   return;
 }
-export const removeObject = async (currentFolderName, objectSelect) => {
+export const removeObject = async (currentFolderName, objSelect) => {
   const removeObject = {
     userPath: currentFolderName,
-    deleteObject: "Carlota",
+    deleteObject: objSelect,
   };
 
   try {

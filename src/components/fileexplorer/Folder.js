@@ -1,20 +1,23 @@
-import Selection from "./../../hooks/Selection";
 import "./../../styles/ExplorerFolders.css";
+import { ReactComponent as FolderSub } from "./../../images/folder-sub.svg";
+import { ReactComponent as FolderNoSub } from "./../../images/folder-nosub.svg";
 
-export default function Folder({ subfolder, handleFolderNavegationClick }) {
-  const { select, hadleSelectChanges } = Selection();
-
+export default function Folder({
+  subfolder,
+  handleFolderNavegationClick,
+  hadleSelectChanges,
+  objSelect,
+}) {
   return (
     <div
-      className="pasta"
-      style={subfolder.name === select ? { background: "blue" } : {}}
+      className={subfolder.name === objSelect ? "pasta selected" : "pasta"}
       onClick={
-        select === subfolder.name
+        subfolder.name === objSelect
           ? () => handleFolderNavegationClick(subfolder.name)
           : () => hadleSelectChanges(subfolder.name)
       }
     >
-      <div className="icon"></div>
+      <div>{subfolder.subfolder.length ? <FolderSub /> : <FolderNoSub />}</div>
       <div>{subfolder.name}</div>
     </div>
   );
