@@ -38,6 +38,7 @@ export default function ExplorerFolders({ folders }) {
         </>
       ) : (
         <>
+          <AppNav appName="File Explorer" />
           <NavegationBar currentFolderName={currentFolderName} />
           <Nofile />
         </>
