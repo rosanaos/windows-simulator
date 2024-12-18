@@ -6,12 +6,14 @@
         "name": "Filho de Alice",
         "subfolder": [
           {
-            "name": "Neto de Alice"
+            "name": "Neto de Alice",
+            "subfolder": []
           }
         ]
       },
       {
-        "name": "Primo de Alice"
+        "name": "Primo de Alice",
+        "subfolder": []
       }
     ]
   },
@@ -19,11 +21,13 @@
     "name": "Mario",
     "subfolder": [
       {
-        "name": "Irmao de Mario"
+        "name": "Irmao de Mario",
+        "subfolder": []
       }
     ]
   },
   {
-    "name": "Carlota"
+    "name": "Carlota",
+    "subfolder": []
   }
 ]
