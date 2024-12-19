@@ -15,21 +15,19 @@ export default function WindowsBar() {
       <div className="widgets">
         <Link
           onClick={() =>
-            insideApp === "/fileexplorer"
-              ? setAndNavigate("/")
-              : setAndNavigate("/fileexplorer")
+            insideApp !== "/fileexplorer"
+              ? setAndNavigate("/fileexplorer")
+              : setAndNavigate("/")
           }
-          to={insideApp}
         >
           <FolderSub />
         </Link>
         <Link
-          onClick={() =>
-            insideApp === "/weatherapp"
-              ? setAndNavigate("/")
-              : setAndNavigate("/weatherapp")
-          }
-          to={insideApp}
+          onClick={() => {
+            insideApp !== "/weatherapp"
+              ? setAndNavigate("/weatherapp")
+              : setAndNavigate("/");
+          }}
         >
           <WeatherIcon className="icon" />
         </Link>
