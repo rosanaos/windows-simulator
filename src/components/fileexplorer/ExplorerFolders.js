@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./../../styles/ExplorerFolders.css";
-import { FolderNavegatonSystem } from "../../hooks/FolderNavegationSystem";
+import { FolderNavegationSystem } from "../../hooks/FolderNavegationSystem";
 import Nofile from "./NoFile";
 import NavegationBar from "./NavegationBar";
 import Folder from "./Folder";
@@ -8,7 +8,7 @@ import AppNav from "../AppNav";
 
 export default function ExplorerFolders({ folders }) {
   const { currentFolderName, currentFolder, handleFolderNavegationClick } =
-    FolderNavegatonSystem(folders);
+    FolderNavegationSystem(folders);
 
   const [objSelect, setObjSelect] = useState(null);
   const hadleSelectChanges = (selecting) => {

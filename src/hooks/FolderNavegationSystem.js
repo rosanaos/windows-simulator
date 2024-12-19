@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 
-export function FolderNavegatonSystem(folders) {
+export function FolderNavegationSystem(folders) {
   const { "*": currentFolderName } = useParams(); // Captura a estrutura hierárquica da URL
   const navigate = useNavigate();
 

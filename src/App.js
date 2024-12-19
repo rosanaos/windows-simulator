@@ -13,16 +13,14 @@ function App() {
         <h1>Loading...</h1>
       ) : (
         <BrowserRouter>
-          <div>
-            <Routes>
-              <Route path="/" element={null} />
-              <Route
-                path="/fileexplorer/*"
-                element={<ExplorerFolders folders={files} />}
-              />
-              <Route path="/weatherapp" element={<WeatherApp />} />
-            </Routes>
-          </div>
+          <Routes>
+            <Route path="/" element={null} />
+            <Route
+              path="/fileexplorer/*"
+              element={<ExplorerFolders folders={files} />}
+            />
+            <Route path="/weatherapp" element={<WeatherApp />} />
+          </Routes>
           <WindowsBar />
         </BrowserRouter>
       )}
