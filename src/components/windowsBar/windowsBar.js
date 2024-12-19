@@ -7,16 +7,30 @@ import Clock from "./clock";
 import IsInsideApp from "../../hooks/IsInsideApp";
 
 export default function WindowsBar() {
-  const {insideApp, setAndNavigate} = IsInsideApp()
+  const { insideApp, setAndNavigate } = IsInsideApp();
 
   return (
     <section className="windowsbar">
       <Weather />
       <div className="widgets">
-        <Link onClick={() => insideApp === "/fileexplorer" ? setAndNavigate("/"): setAndNavigate("/fileexplorer") } to={insideApp} >
+        <Link
+          onClick={() =>
+            insideApp === "/fileexplorer"
+              ? setAndNavigate("/")
+              : setAndNavigate("/fileexplorer")
+          }
+          to={insideApp}
+        >
           <FolderSub />
         </Link>
-        <Link onClick={() => insideApp === "/weatherapp" ? setAndNavigate("/"): setAndNavigate("/weatherapp") } to={insideApp} >
+        <Link
+          onClick={() =>
+            insideApp === "/weatherapp"
+              ? setAndNavigate("/")
+              : setAndNavigate("/weatherapp")
+          }
+          to={insideApp}
+        >
           <WeatherIcon className="icon" />
         </Link>
       </div>

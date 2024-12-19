@@ -3,45 +3,45 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-    margin: 20px auto;
-    padding: 10px;
-    background:  #007BFF;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    text-align: center;
-    color: #fff;
-  }
-  .weatherApp h1 {
-    font-size: 24px;
-    margin-bottom: 10px;
-    color: #ffffff;
-  }
-  .weatherApp p {
-    margin: 5px 0;
-    font-size: 16px;
-    color: #f1f1f1;
-  }
-  .weatherApp img {
-    margin: 10px 0;
-    width: 100px;
-    height: 100px;
-  }
-  .weatherApp .temperature {
-    font-size: 20px;
-    font-weight: bold;
-    color: #ffee58;
-  }
-  .weatherApp .humidity,
-  .weatherApp .wind {
-    margin-top: 10px;
-    font-size: 14px;
-    color: #d1d1d1;
-  }
-  .weatherApp .sun-info {
-    margin-top: 15px;
-    font-size: 14px;
-    color: #e0e0e0;
-  }
-  .weatherApp img {
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
-  }  
+  margin: 20px auto;
+  padding: 10px;
+  background: #007bff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  text-align: center;
+  color: #fff;
+}
+.weatherApp h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+.weatherApp p {
+  margin: 5px 0;
+  font-size: 16px;
+  color: #f1f1f1;
+}
+.weatherApp img {
+  margin: 10px 0;
+  width: 100px;
+  height: 100px;
+}
+.weatherApp .temperature {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffee58;
+}
+.weatherApp .humidity,
+.weatherApp .wind {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #d1d1d1;
+}
+.weatherApp .sun-info {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #e0e0e0;
+}
+.weatherApp img {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}

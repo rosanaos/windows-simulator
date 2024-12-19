@@ -5,23 +5,28 @@ import WindowsBar from "./components/windowsBar/windowsBar";
 import WeatherApp from "./components/weatherapp/WeatherApp";
 
 function App() {
-  const {files, loading} = FetchingDataHandler()
+  const { files, loading } = FetchingDataHandler();
 
   return (
     <div>
-      {loading ? (<h1>Loading...</h1>) : (
-      <BrowserRouter>
-        <div>
-          <Routes>
-            <Route path="/" element={null} />
-            <Route path="/fileexplorer/*" element={<ExplorerFolders folders={files} />} />
-            <Route path="/weatherapp" element={<WeatherApp />} />
-          </Routes>
-        </div>
-        <WindowsBar />
-      </BrowserRouter>
+      {loading ? (
+        <h1>Loading...</h1>
+      ) : (
+        <BrowserRouter>
+          <div>
+            <Routes>
+              <Route path="/" element={null} />
+              <Route
+                path="/fileexplorer/*"
+                element={<ExplorerFolders folders={files} />}
+              />
+              <Route path="/weatherapp" element={<WeatherApp />} />
+            </Routes>
+          </div>
+          <WindowsBar />
+        </BrowserRouter>
       )}
-  </div>
+    </div>
   );
 }
 
