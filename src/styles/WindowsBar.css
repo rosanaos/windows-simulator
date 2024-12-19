@@ -7,8 +7,6 @@
   align-items: center;
   background-color: rgba(0, 0, 60, 0.5);
   backdrop-filter: blur(7px);
-}
-.windowsbar a {
   color: white;
 }
 .widgets {
@@ -16,9 +14,14 @@
   gap: 0.5rem;
 }
 .widgets > a {
+  padding: .5rem;
   display: flex;
   align-items: center;
   flex-direction: column;
+}
+.widgets > a:hover {
+  background-color: rgba(0, 255, 255, 0.200);
+  border-radius: 5px;
 }
 .widgets .icon {
   width: 40px;
