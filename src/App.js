@@ -12,6 +12,7 @@ function App() {
       <BrowserRouter>
         <div>
           <Routes>
+            <Route path="/" element={null} />
             <Route path="/fileexplorer/*" element={<ExplorerFolders folders={files} />} />
           </Routes>
         </div>
