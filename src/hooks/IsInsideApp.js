@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom"; // Usar useNavigate para navegação
+import { useNavigate } from "react-router-dom";
 
 export default function IsInsideApp() {
   const [insideApp, setInsideApp] = useState("");

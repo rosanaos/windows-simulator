@@ -1,30 +1,18 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import FetchingDataHandler from "./hooks/FetchingData";
 import ExplorerFolders from "./components/fileexplorer/ExplorerFolders";
 import WindowsBar from "./components/windowsBar/windowsBar";
 import WeatherApp from "./components/weatherapp/WeatherApp";
 
 function App() {
-  const { files, loading } = FetchingDataHandler();
-
   return (
-    <div>
-      {loading ? (
-        <h1>Loading...</h1>
-      ) : (
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={null} />
-            <Route
-              path="/fileexplorer/*"
-              element={<ExplorerFolders folders={files} />}
-            />
-            <Route path="/weatherapp" element={<WeatherApp />} />
-          </Routes>
-          <WindowsBar />
-        </BrowserRouter>
-      )}
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={null} />
+        <Route path="/fileexplorer/*" element={<ExplorerFolders />} />
+        <Route path="/weatherapp" element={<WeatherApp />} />
+      </Routes>
+      <WindowsBar />
+    </BrowserRouter>
   );
 }
 

@@ -1,23 +1,27 @@
 import { useState } from "react";
 import "./../../styles/ExplorerFolders.css";
+import FetchingDataHandler from "../../hooks/FetchingData";
 import { FolderNavegationSystem } from "../../hooks/FolderNavegationSystem";
 import Nofile from "./NoFile";
 import NavegationBar from "./NavegationBar";
 import Folder from "./Folder";
 import AppNav from "../AppNav";
 
-export default function ExplorerFolders({ folders }) {
-  const { currentFolderName, currentFolder, handleFolderNavegationClick } =
-    FolderNavegationSystem(folders);
-
+export default function ExplorerFolders() {
   const [objSelect, setObjSelect] = useState(null);
   const hadleSelectChanges = (selecting) => {
     setObjSelect(selecting);
   };
 
+  const { files: folders, loading } = FetchingDataHandler();
+  const { currentFolderName, currentFolder, handleFolderNavegationClick } =
+    FolderNavegationSystem(folders);
+
   return (
     <div className="fileexplorer">
-      {currentFolder.length !== 0 ? (
+      {loading ? (
+        <div>LOADING</div>
+      ) : currentFolder.length !== 0 ? (
         <>
           <AppNav appName="File Explorer" />
           <NavegationBar
