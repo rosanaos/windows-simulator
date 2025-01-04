@@ -1,11 +1,10 @@
-export async function addObject(currentFolderName) {
-  const newObject = { name: prompt(), subfolder: [] };
+export async function addObject(currentFolderName, inputValue) {
   const requestBody = {
     userPath: currentFolderName,
-    newObject: newObject,
+    newObject: { name: inputValue, subfolder: [] },
   };
 
-  if (newObject["name"]) {
+  if (requestBody["newObject"]["name"]) {
     try {
       const response = await fetch("/backend-data", {
         method: "POST",

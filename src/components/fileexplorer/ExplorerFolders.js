@@ -20,7 +20,7 @@ export default function ExplorerFolders() {
   return (
     <div className="fileexplorer">
       {loading ? (
-        <div>LOADING</div>
+        <div>Working on it...</div>
       ) : currentFolder.length !== 0 ? (
         <>
           <AppNav appName="File Explorer" />
