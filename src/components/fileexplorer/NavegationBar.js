@@ -6,7 +6,11 @@ import { ReactComponent as New } from "./../../images/new.svg";
 import { ReactComponent as Remove } from "./../../images/remove.svg";
 import { useState } from "react";
 
-export default function NavegationBar({ currentFolderName, objSelect }) {
+export default function NavegationBar({
+  currentFolderName,
+  objSelect,
+  folders,
+}) {
   const [showToNameObject, setShowToNameObject] = useState(false);
   const handleClickToShowNameObject = () => {
     setShowToNameObject(!showToNameObject);
@@ -36,6 +40,7 @@ export default function NavegationBar({ currentFolderName, objSelect }) {
           <NameObject
             currentFolderName={currentFolderName}
             handleClickToShowNameObject={() => handleClickToShowNameObject()}
+            folders={folders}
           />
         )}
       </div>
@@ -61,16 +66,28 @@ export default function NavegationBar({ currentFolderName, objSelect }) {
   );
 }
 
-function NameObject({ currentFolderName, handleClickToShowNameObject }) {
-  const [inputValue, setInputValue] = useState(""); // Estado para armazenar o valor do input
+function NameObject({
+  currentFolderName,
+  handleClickToShowNameObject,
+  folders,
+}) {
+  const [inputValue, setInputValue] = useState("");
+
+  console.log(currentFolderName);
 
   const handleSubmit = () => {
-    if (inputValue.trim()) {
+    const doesNotHave = doesNotHaveSubfolder(
+      currentFolderName,
+      inputValue,
+      folders
+    );
+
+    if (doesNotHave == true && inputValue.trim()) {
       addObject(currentFolderName, inputValue);
       setInputValue("");
       handleClickToShowNameObject();
     } else {
-      alert("Por favor, insira um nome válido.");
+      alert("Já tem uma pasta com esse nome ou colocou um nome inválido.");
     }
   };
 
@@ -87,4 +104,25 @@ function NameObject({ currentFolderName, handleClickToShowNameObject }) {
       </div>
     </div>
   );
+}
+
+function doesNotHaveSubfolder(path, subfolderName, data) {
+  const pathParts = path.split("/").filter(Boolean);
+
+  function search(currentPathParts, folders) {
+    if (!folders) return true;
+
+    if (currentPathParts.length === 0) {
+      return !folders.some((folder) => folder.name === subfolderName);
+    }
+
+    const currentFolderName = currentPathParts[0];
+    const nextFolders = folders.find(
+      (folder) => folder.name === currentFolderName
+    )?.subfolder;
+
+    return search(currentPathParts.slice(1), nextFolders);
+  }
+
+  return search(pathParts, data);
 }

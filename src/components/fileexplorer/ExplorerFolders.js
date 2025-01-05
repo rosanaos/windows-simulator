@@ -27,6 +27,7 @@ export default function ExplorerFolders() {
           <NavegationBar
             currentFolderName={currentFolderName}
             objSelect={objSelect}
+            folders={folders}
           />
           <div className="pastas">
             {currentFolder.map((subfolder) => (
